@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ./certs:/certs:ro
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+    depends_on:
+      - app

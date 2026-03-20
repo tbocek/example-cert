@@ -1,0 +1,20 @@
+{
+	auto_https off
+}
+
+:443 {
+	tls /certs/server.crt /certs/server.key {
+		client_auth {
+			mode require_and_verify
+			trusted_ca_cert_file /certs/ca.pem
+		}
+	}
+
+	reverse_proxy app:8443 {
+		transport http {
+			tls
+			tls_client_auth /certs/client.crt /certs/client.key
+			tls_trusted_ca_certs /certs/ca.pem
+		}
+	}
+}
